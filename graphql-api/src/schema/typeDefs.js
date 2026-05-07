@@ -2,7 +2,6 @@ const { gql } = require("graphql-tag");
 
 const typeDefs = gql`
 
-  # ── Types ────────────────────────────────────────────
   type User {
     id: ID!
     username: String!
@@ -24,17 +23,15 @@ const typeDefs = gql`
     user: User!
   }
 
-  # ── Queries (READ) ───────────────────────────────────
   type Query {
-    me: User                  # Get logged-in user (protected)
-    users: [User!]!           # Get all users (public)
-    user(id: ID!): User       # Get one user by ID (public)
-    posts: [Post!]!           # Get all posts (public)
-    post(id: ID!): Post       # Get one post by ID (public)
-    myPosts: [Post!]!         # Get my posts (protected)
+    me: User                  
+    users: [User!]!           
+    user(id: ID!): User       
+    posts: [Post!]!          
+    post(id: ID!): Post       
+    myPosts: [Post!]!        
   }
 
-  # ── Mutations (WRITE) ────────────────────────────────
   type Mutation {
     # Auth
     register(username: String!, email: String!, password: String!): AuthPayload!

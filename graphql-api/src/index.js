@@ -13,10 +13,8 @@ async function startServer() {
 
   const server = new ApolloServer({ typeDefs, resolvers });
 
-  // Sync DB first
   await syncDatabase();
 
-  // Start standalone server (no express needed)
   const { url } = await startStandaloneServer(server, {
     listen: { port: Number(process.env.PORT) || 4000 },
     context: async ({ req }) => ({

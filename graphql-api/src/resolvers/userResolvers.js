@@ -11,16 +11,13 @@ const generateToken = (user) =>
 
 const userResolvers = {
   Query: {
-    // Get logged-in user (protected)
     me: async (_, __, context) => {
       const currentUser = requireAuth(context);
       return User.findByPk(currentUser.userId);
     },
 
-    // Get all users (public)
     users: async () => User.findAll(),
 
-    // Get one user by ID (public)
     user: async (_, { id }) => {
       const user = await User.findByPk(id);
       if (!user) throw new Error("User not found");
@@ -29,7 +26,6 @@ const userResolvers = {
   },
 
   Mutation: {
-    // Register new user
     register: async (_, { username, email, password }) => {
       const exists = await User.findOne({ where: { email } });
       if (exists) throw new Error("Email already in use");
@@ -39,7 +35,6 @@ const userResolvers = {
       return { token, user };
     },
 
-    // Login existing user
     login: async (_, { email, password }) => {
       const user = await User.findOne({ where: { email } });
       if (!user) throw new Error("Invalid email or password");
@@ -52,7 +47,6 @@ const userResolvers = {
     },
   },
 
-  // Resolve posts field on User type
   User: {
     posts: async (parent) => {
       const { Post } = require("../models");

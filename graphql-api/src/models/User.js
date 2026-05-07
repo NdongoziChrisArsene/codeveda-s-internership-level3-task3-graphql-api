@@ -27,12 +27,10 @@ const User = sequelize.define("User", {
 { timestamps: true }
 );
 
-// Hash password before creating
 User.beforeCreate(async (user) => {
   user.password = await bcrypt.hash(user.password, 12);
 });
 
-// Compare password on login
 User.prototype.comparePassword = function (candidate) {
   return bcrypt.compare(candidate, this.password);
 };

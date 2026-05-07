@@ -1,7 +1,6 @@
 const userResolvers = require("./userResolvers");
 const postResolvers = require("./postResolvers");
 
-// Merge all resolvers into one object
 const resolvers = {
   Query: {
     ...userResolvers.Query,
